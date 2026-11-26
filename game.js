@@ -641,7 +641,9 @@
   requestAnimationFrame(frame);
   setInterval(() => { const now = performance.now(); if (now - last > 400) tick(now); }, 500);
   setInterval(save, 5000);
+  // progress is kept in this browser (localStorage); save whenever the tab is closed, hidden or left
   window.addEventListener('beforeunload', save);
+  window.addEventListener('pagehide', save);
   document.addEventListener('visibilitychange', () => { if (document.hidden) save(); });
 
   window.Game = {
